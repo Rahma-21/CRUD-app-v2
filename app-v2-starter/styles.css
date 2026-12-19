@@ -96,6 +96,7 @@ button:disabled {
 #posts li {
   margin-bottom: 12px;
   overflow-wrap: anywhere;
+  position: relative;
 }
 
 #posts h3 {
@@ -160,4 +161,47 @@ h1 small {
 
 .edited {
   color: #92400e;
+}
+
+.fav-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  font-size: 26px;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition:
+    transform 0.2s,
+    color 0.2s;
+}
+
+.fav-button:hover {
+  transform: scale(1.2);
+}
+
+.fav-button.active {
+  color: #eab308;
+}
+.toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #166534;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
+.toast.success {
+  background: #166534;
+  color: white;
+}
+
+.toast.error {
+  background: #b91c1c;
+  color: white;
 }

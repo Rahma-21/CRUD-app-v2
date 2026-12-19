@@ -15,14 +15,19 @@ async function submitForm(event) {
       const post = await sendJson("/posts", "POST", { author, title, text });
       saveKey(post.id, post.key);
       localStorage.setItem("newsAuthor", author);
+      //Toast
+      showToast("Post published successfully!");
     } else {
       await sendJson("/posts/" + editingId, "PUT", { title, text }, getKeys()[editingId]);
+      //Toast
+     showToast("Post updated successfully!");
     }
 
     resetForm();
     await loadPosts();
   } catch (error) {
     formMessage.textContent = error.message;
+    showToast("Failed to publish post!", "error");
   } finally {
     submitButton.disabled = false;
   }
@@ -39,6 +44,7 @@ function startEdit(post) {
   titleInput.value = post.title;
   textInput.value = post.text;
   // TODO Step 6: call updateTextCount()
+   updateTextCount();
   titleInput.focus();
 }
 
@@ -54,10 +60,13 @@ function resetForm() {
   textInput.value = "";
   formMessage.textContent = "";
   // TODO Step 6: call updateTextCount()
+   updateTextCount();
 }
 
 function updateTextCount() {
   // TODO: textCount.textContent = "120 / 500" (the length of the text and textInput.maxLength)
+   textCount.textContent = `${textInput.value.length} / ${textInput.maxLength}`;
+
 }
 
 async function renamePost(post) {
@@ -70,8 +79,10 @@ async function renamePost(post) {
   try {
     await sendJson("/posts/" + post.id, "PATCH", { title }, getKeys()[post.id]);
     await loadPosts();
+    showToast("Post title updated successfully! ✨");
   } catch (error) {
     showError(error.message);
+    showToast("Failed to updat title", "error");
   }
 }
 
@@ -85,10 +96,23 @@ async function deletePost(id) {
 
     if (editingId === id) {
       resetForm();
+      showToast("Post deleted successfully!");
     }
 
     await loadPosts();
   } catch (error) {
     showError(error.message);
   }
+}
+
+/// create toast
+function showToast(message, type="success"){
+  const toast = document.createElement("div");
+
+  toast.classList.add("toast",type);
+  toast.textContent = message;
+
+  document.body.append(toast);
+
+  setTimeout(()=> toast.remove(), 3000);
 }

@@ -9,6 +9,10 @@ cancelButton.addEventListener("click", resetForm);
 // TODO Step 3: on "change" of mineInput, call showPosts
 // TODO Step 5: on "change" of liveInput, call toggleLive
 // TODO Step 6: on "input" of textInput, call updateTextCount
-
+searchInput.addEventListener("input", showPosts);
+sortSelect.addEventListener("change",showPosts);
+mineInput.addEventListener("change",showPosts);
+liveInput.addEventListener("change",toggleLive);
+textInput.addEventListener("input",updateTextCount)
 resetForm();
 loadPosts();
